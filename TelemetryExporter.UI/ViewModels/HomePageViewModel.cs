@@ -62,7 +62,7 @@ namespace TelemetryExporter.UI.ViewModels
                 new()
                 {
                     { DevicePlatform.WinUI, fileTiles },
-                    { DevicePlatform.MacCatalyst, [TEConstants.FileExtensions.GarminMacCatalystActivity] },
+                    { DevicePlatform.MacCatalyst, new string[] { TEConstants.FileExtensions.GarminMacCatalystActivity } },
                     /* currently do need for other systems
                      * { DevicePlatform.iOS, new[] { "public.my.comic.extension" } }, // or general UTType values
                     { DevicePlatform.Android, new[] { "application/comics" } },

@@ -89,10 +89,10 @@ public partial class ColorPicker : ContentView
         hueSlider.ValueChanged += Slider_ValueChanged;
         transperancySlider.ValueChanged += Transperancy_ValueChanged;
 
-        transperancySlider.BindingContext = this;
-        transperancySlider.SetBinding(Slider.ThumbColorProperty, nameof(SelectedColor));
-        transparancyLayerColor.BindingContext = this;
-        transparancyLayerColor.SetBinding(GradientStop.ColorProperty, nameof(SelectedColor), converter: new TransperancyColorStopConverter());
+        transperancySlider.BindingContext = hueSlider;
+        transperancySlider.SetBinding(Slider.ThumbColorProperty, nameof(hueSlider.ThumbColor));
+        transparancyLayerColor.BindingContext = hueSlider;
+        transparancyLayerColor.SetBinding(GradientStop.ColorProperty, nameof(hueSlider.ThumbColor), converter: new TransperancyColorStopConverter(Colors.Transparent));
 
         hueSlider.BindingContext = hueSlider;
         hueSlider.SetBinding(Slider.ThumbColorProperty, nameof(hueSlider.Value), converter: new ValueToHueColorConverter(), mode: BindingMode.OneWay);

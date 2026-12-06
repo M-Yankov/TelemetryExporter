@@ -16,7 +16,7 @@ namespace TelemetryExporter.UI.Resources
 
         public static IReadOnlyList<ChartDataModel> GetPreviewData() => StaticData;
 
-        private static readonly IReadOnlyList<ChartDataModel> StaticData =
+        private static readonly List<ChartDataModel> StaticData =
         [
             new ChartDataModel() { Latitude = 94, Longitude = 8, Altitude = 112, },
             new ChartDataModel() { Latitude = 93, Longitude = 8, Altitude = 112, },

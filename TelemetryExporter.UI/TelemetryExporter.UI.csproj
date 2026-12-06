@@ -124,7 +124,7 @@
 			https://github.com/dotnet/maui/issues/15126
 			https://github.com/dotnet/maui/issues/20741
       Even issues closed the problem still persists.
-      Cannot verify on MAc due to compatibility issues with xCode need to use older version of the MAUI framework. 
+      Cannot verify on MAC due to compatibility issues with xCode need to use older version of the MAUI framework. 
     -->
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.18" />
