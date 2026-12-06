@@ -15,7 +15,7 @@ namespace TelemetryExporter.Core.Widgets.Grade
 
         public string DisplayName => "Grade";
 
-        public string ImagePath => "Images/ExampleGrade.png";
+        public string ImagePath => "example_grade.png";
 
         #region WidgetConfigSettings
         private SKColor TextColor => GetSetting<SKColor>(Keys.TextColor);

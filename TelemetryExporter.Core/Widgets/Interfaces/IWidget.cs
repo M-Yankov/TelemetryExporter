@@ -13,7 +13,7 @@ namespace TelemetryExporter.Core.Widgets.Interfaces
         {
             get
             {
-                return "Images/ExampleWidget.png";
+                return "example_widget.png";
             }
         }
 

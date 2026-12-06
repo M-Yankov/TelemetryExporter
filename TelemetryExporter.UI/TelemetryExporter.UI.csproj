@@ -5,7 +5,7 @@
     -->
     <!--<TargetFramework>net10.0</TargetFramework>-->
 		<!--<TargetFrameworks>net8.0-maccatalyst</TargetFrameworks>-->
-    <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-maccatalyst26.2</TargetFrameworks>
+    <TargetFrameworks Condition="$([System.OperatingSystem]::IsMacOS())">$(TargetFrameworks);net10.0-maccatalyst26.2</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.26100.0</TargetFrameworks>
 
     <!--<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>-->
@@ -107,6 +107,17 @@
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+		<!--<MauiImage Update="Resources\Images\example_widget.png" />
+		<MauiImage Update="Resources\Images\example_trace.png" />
+		<MauiImage Update="Resources\Images\example_time.png" />
+		<MauiImage Update="Resources\Images\example_speed.png" />
+		<MauiImage Update="Resources\Images\example_power_text_widget.png" />
+		<MauiImage Update="Resources\Images\example_power_meter.png" />
+		<MauiImage Update="Resources\Images\example_pace.png" />
+		<MauiImage Update="Resources\Images\example_grade.png" />
+		<MauiImage Update="Resources\Images\example_elevation.png" />
+		<MauiImage Update="Resources\Images\example_elapsed.png" />
+		<MauiImage Update="Resources\Images\example_distance.png" />-->
 
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />

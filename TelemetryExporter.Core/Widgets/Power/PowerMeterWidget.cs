@@ -16,7 +16,7 @@ namespace TelemetryExporter.Core.Widgets.Power
 
         public string DisplayName => "Power Meter";
 
-        public string ImagePath => "Images/ExamplePowerMeter.png";
+        public string ImagePath => "example_power_meter.png";
 
         public Task<SKData> GenerateImage(SessionData sessionData, FrameData currentData)
         {

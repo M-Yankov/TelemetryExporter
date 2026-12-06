@@ -14,7 +14,7 @@ namespace TelemetryExporter.Core.Widgets.Power
 
         public string DisplayName => "Power Text";
 
-        public string ImagePath => "Images/ExamplePowerTextWidget.png";
+        public string ImagePath => "example_power_text_widget.png";
 
         public override int WidgetWidth => 136;
 

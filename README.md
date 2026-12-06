@@ -84,10 +84,11 @@ Each category may contain one or more widgets presented with an example image. T
 - Visual Studio Code with extensions: [C# DevKit, C#, .NET MAUI, .NET Install Tool]
 - Latest supported version of XCode.
 - Install maui workload compatible with XCode.
-- Example for MACBook Pro 2018 Sequoia 15.7.3, latest supported XCode is 26.3 (_same SDK tools work for 26.2, there is no special SDK release for 26.3_ [more info](https://github.com/dotnet/macios/releases?page=2#release-dotnet-10.0.1xx-xcode26.2-10217))
-- https://github.com/dotnet/macios/releases?page=2#release-dotnet-10.0.1xx-xcode26.2-10233
+- Example for MACBook Pro 2018 Sequoia 15.7.3, latest supported XCode is 26.3 (_same SDK tools work for 26.2, there is no special SDK release for 26.3_ [more info](https://github.com/dotnet/macios/releases/tag/dotnet-10.0.1xx-xcode26.2-10217))
+- https://github.com/dotnet/macios/releases/tag/dotnet-10.0.1xx-xcode26.2-10233
 - https://learn.microsoft.com/en-us/dotnet/ios/troubleshooting/xcode-requirement#install-older-version-of-a-workload
 - In `.csproj` it might need to update the version used for MacCatalyst.
+- dotnet workload install maui maui-maccatalyst maui-maccatalyst --version 10.0.200
 
 Checkout more info about [Getting started with MAUI](https://learn.microsoft.com/en-us/dotnet/maui/get-started/first-app?view=net-maui-10.0&pivots=devices-windows&tabs=vswin) and [Visual Studio 2022 MAUI release](https://devblogs.microsoft.com/dotnet/dotnet-maui-visualstudio-2022-release/)
 

@@ -15,7 +15,7 @@ namespace TelemetryExporter.Core.Widgets.Distance
 
         public string DisplayName => "Distance";
 
-        public string ImagePath => "Images/ExampleDistance.png";
+        public string ImagePath => "example_distance.png";
 
         #region WidgetConfigSettings
         private string UnitText => GetSetting<string>(Keys.UnitText);

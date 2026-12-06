@@ -22,7 +22,7 @@ namespace TelemetryExporter.Core.Widgets.Elevation
 
         public string DisplayName => "Elevation";
 
-        public string ImagePath => "Images/ExampleElevation.png";
+        public string ImagePath => "example_elevation.png";
 
         #region WidgetConfigSettings
         private string ElevationText => GetSetting<string>(Keys.ElevationText);
