@@ -21,12 +21,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Images\radial_6.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Images\radial_6_dial.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    <EmbeddedResource Include="Images\radial_6.png"
+                      LogicalName="TelemetryExporter.Core.Images.radial_6.png" />
+    <EmbeddedResource Include="Images\radial_6_dial.png"
+                      LogicalName="TelemetryExporter.Core.Images.radial_6_dial.png" />
   </ItemGroup>
 
 </Project>
