@@ -62,18 +62,12 @@ namespace TelemetryExporter.UI.ViewModels
                 new()
                 {
                     { DevicePlatform.WinUI, fileTiles },
-                    { DevicePlatform.MacCatalyst, new string[] { TEConstants.FileExtensions.GarminMacCatalystActivity } },
-                    /* currently do need for other systems
-                     * { DevicePlatform.iOS, new[] { "public.my.comic.extension" } }, // or general UTType values
-                    { DevicePlatform.Android, new[] { "application/comics" } },
-                    { DevicePlatform.Tizen, new[] { "* / *" } },
-                    */
+                    { DevicePlatform.MacCatalyst, new string[] { TEConstants.FileExtensions.GarminMacCatalystActivity } }
                 };
 
             PickOptions options = new()
             {
                 PickerTitle = "Select your .fit file activity from Garmin",
-                // FileTypes = customFileType,
             };
 
             await PickAndShow(options.PickerTitle, customFileTypes);

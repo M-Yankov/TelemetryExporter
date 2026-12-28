@@ -4,7 +4,7 @@ Export telemetry data (frames) from Garmin activity.
 Since Garmin Virb is not so usable, this program will replace part of its functionality related to exporting the `png overlays`.  
 Although this project gives opportunity to develop any kind of widget, depends on demands  
 
-<!-- this is uploaded somewhere in github, for some reason it not working when refereced from repository -->
+<!-- this is uploaded somewhere in GitHub, for some reason it does not work when referenced from the repository -->
 https://github.com/M-Yankov/TelemetryExporter/assets/10440078/203a892f-10af-4912-82f8-a688acd40a5e
 
 ## Download
@@ -13,7 +13,7 @@ https://github.com/M-Yankov/TelemetryExporter/assets/10440078/203a892f-10af-4912
 - Extract _.zip_ contents
 - Open `TelemetryExporter.UI.exe`
 
-For now only Windows 10, 11 is supported (MacOS in progress)
+Windows 10, Windows 11 and macOS 15.7.3 are supported.
 
 ## Usage
 Check the video below for detailed usage:  

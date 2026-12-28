@@ -1,10 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-    <!--<TargetFrameworks>net10.0</TargetFrameworks>
-    -->
-    <!--<TargetFramework>net10.0</TargetFramework>-->
-		<!--<TargetFrameworks>net8.0-maccatalyst</TargetFrameworks>-->
     <TargetFrameworks Condition="$([System.OperatingSystem]::IsMacOS())">$(TargetFrameworks);net10.0-maccatalyst26.2</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.26100.0</TargetFrameworks>
 
@@ -67,36 +63,6 @@
     <CodesignEntitlements>Platforms\MacCatalyst\Entitlements.plist</CodesignEntitlements>
   </PropertyGroup>
 
-	<!--<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-	  <ApplicationDisplayVersion>0.0.1</ApplicationDisplayVersion>
-	  <ApplicationTitle>Telemetry Exporter</ApplicationTitle>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-	  <ApplicationDisplayVersion>0.0.1</ApplicationDisplayVersion>
-	  <ApplicationTitle>Telemetry Exporter</ApplicationTitle>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86,win-x64,win-x86'">
-	  <ApplicationDisplayVersion>0.0.1</ApplicationDisplayVersion>
-	  <ApplicationTitle>Telemetry Exporter</ApplicationTitle>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-	  <ApplicationDisplayVersion>0.0.1</ApplicationDisplayVersion>
-	  <ApplicationTitle>Telemetry Exporter</ApplicationTitle>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-	  <ApplicationDisplayVersion>0.0.1</ApplicationDisplayVersion>
-	  <ApplicationTitle>Telemetry Exporter</ApplicationTitle>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x86,win-x64,win-x86'">
-	  <ApplicationDisplayVersion>0.0.1</ApplicationDisplayVersion>
-	  <ApplicationTitle>Telemetry Exporter</ApplicationTitle>
-	</PropertyGroup>-->
-
 	<ItemGroup>
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
@@ -107,17 +73,6 @@
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
-		<!--<MauiImage Update="Resources\Images\example_widget.png" />
-		<MauiImage Update="Resources\Images\example_trace.png" />
-		<MauiImage Update="Resources\Images\example_time.png" />
-		<MauiImage Update="Resources\Images\example_speed.png" />
-		<MauiImage Update="Resources\Images\example_power_text_widget.png" />
-		<MauiImage Update="Resources\Images\example_power_meter.png" />
-		<MauiImage Update="Resources\Images\example_pace.png" />
-		<MauiImage Update="Resources\Images\example_grade.png" />
-		<MauiImage Update="Resources\Images\example_elevation.png" />
-		<MauiImage Update="Resources\Images\example_elapsed.png" />
-		<MauiImage Update="Resources\Images\example_distance.png" />-->
 
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
