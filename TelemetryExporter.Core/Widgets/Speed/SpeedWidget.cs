@@ -16,7 +16,7 @@ namespace TelemetryExporter.Core.Widgets.Speed
 
         public string DisplayName => "Speed";
 
-        public string ImagePath => "Images/ExampleSpeed.png";
+        public string ImagePath => "example_speed.png";
 
         public Task<SKData> GenerateImage(SessionData sessionData, FrameData currentData)
         {

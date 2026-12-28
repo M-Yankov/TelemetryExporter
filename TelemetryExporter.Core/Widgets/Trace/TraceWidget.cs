@@ -27,7 +27,7 @@ namespace TelemetryExporter.Core.Widgets.Trace
 
         public string DisplayName => "Trace";
 
-        public string ImagePath => "Images/ExampleTrace.png";
+        public string ImagePath => "example_trace.png";
 
         #region WidgetConfigSettings
         private SKColor PathColor => GetSetting<SKColor>(Keys.PathColor);

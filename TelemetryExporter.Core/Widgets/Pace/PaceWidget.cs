@@ -20,7 +20,7 @@ namespace TelemetryExporter.Core.Widgets.Pace
 
         public string DisplayName => "Pace";
 
-        public string ImagePath => "Images/ExamplePace.png";
+        public string ImagePath => "example_pace.png";
 
         #region WidgetConfigSettings
         private SKColor TextColor => GetSetting<SKColor>(Keys.TextColor);

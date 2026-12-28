@@ -19,10 +19,11 @@ namespace TelemetryExporter.Core.Widgets
 
         public Task<SKData> GetImageData(double maxValue, double currentValue, string text)
         {
-            using SKBitmap radial = SKBitmap.FromImage(
-                SKImage.FromEncodedData(PathExtensions.Combine("Images", "radial_6.png")));
-            using SKBitmap dial = SKBitmap.FromImage(
-                SKImage.FromEncodedData(PathExtensions.Combine("Images", "radial_6_dial.png")));
+            using Stream radialStream = typeof(BaseWidget).Assembly.GetManifestResourceStream("TelemetryExporter.Core.Images.radial_6.png") ?? throw new InvalidOperationException("Failed to load radial image.");
+            using SKBitmap radial = SKBitmap.Decode(radialStream);
+
+            using Stream radialDialStream = typeof(BaseWidget).Assembly.GetManifestResourceStream("TelemetryExporter.Core.Images.radial_6_dial.png") ?? throw new InvalidOperationException("Failed to load radial dial image.");
+            using SKBitmap dial = SKBitmap.Decode(radialDialStream);
 
             SKImageInfo info = new(radial.Width, radial.Height, SKImageInfo.PlatformColorType, SKAlphaType.Unpremul);
             using SKSurface surface = SKSurface.Create(info);

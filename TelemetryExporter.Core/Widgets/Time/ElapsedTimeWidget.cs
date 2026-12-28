@@ -18,7 +18,7 @@ namespace TelemetryExporter.Core.Widgets.Time
 
         public string DisplayName => "Elapsed Time";
 
-        public string ImagePath => "Images/ExampleElapsed.png";
+        public string ImagePath => "example_elapsed.png";
 
         public override int WidgetWidth => 250;
 
