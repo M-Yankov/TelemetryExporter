@@ -17,8 +17,8 @@
     </ContentPage.BindingContext>
 
     <ContentPage.Resources>
-        <converters:ExpanderParametersConverter x:Key="expanderParametersConverter" />
         <converters:ExportTypeEnumConverter x:Key="exportTypeEnumConverter" />
+        <converters:ExpandLabelTextConverter x:Key="boolToTextConverter" />
     </ContentPage.Resources>
 
     <ScrollView VerticalScrollBarVisibility="Default" >
@@ -76,7 +76,7 @@
 
             <Grid ColumnDefinitions="auto, 300" ColumnSpacing="2" Margin="0,10" >
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="1*" />
+                    <RowDefinition Height="1*" />   
                 </Grid.RowDefinitions>
                 <Label Grid.Row="1" Grid.Column="1" Text="Check this if you want statistics to be calculated from left marker instead from the beginning of the activity." />
                 <CheckBox Grid.Row="1" x:Name="useStartMarker" Grid.Column="0"  />
@@ -85,14 +85,8 @@
             <Label Text="Select Widgets below:" Style="{StaticResource SubHeadline}" Margin="0,20" />
             <CollectionView ItemsSource="{Binding WidgetCategories}" >
                 <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="{x:Reference theExpander}">
-                        <toolkit:Expander x:Name="theExpander" Command="{Binding SwitchStateCommand}" >
-                            <toolkit:Expander.CommandParameter>
-                                <MultiBinding Converter="{StaticResource expanderParametersConverter}">
-                                    <Binding Source="{x:Reference theExpander}" />
-                                    <Binding Source="{x:Reference theLabel}" />
-                                </MultiBinding>
-                            </toolkit:Expander.CommandParameter>
+                    <DataTemplate x:DataType="models:ExpanderDataItem">
+                        <toolkit:Expander x:Name="theExpander">
                             <toolkit:Expander.Header>
                                 <AbsoluteLayout x:DataType="models:ExpanderDataItem" BackgroundColor="LightSkyBlue" HeightRequest="50">
                                     <Rectangle Stroke="Black" StrokeThickness="2" 
@@ -101,7 +95,8 @@
                                     <Label Text="{Binding Category}" FontAttributes="Bold" Style="{StaticResource SubHeadline}"
                                             AbsoluteLayout.LayoutFlags="XProportional,YProportional"
                                             AbsoluteLayout.LayoutBounds="0.5, 0.5" />
-                                    <Label Text="V" x:Name="theLabel" FontSize="Large" HorizontalOptions="Start" 
+                                    <Label Text="{Binding x:DataType='toolkit:Expander', Source={RelativeSource AncestorType={x:Type toolkit:Expander}}, Path=IsExpanded, Converter={StaticResource boolToTextConverter}}"
+                                           x:Name="theLabel" FontSize="Large" HorizontalOptions="Start" 
                                            AbsoluteLayout.LayoutBounds="{OnPlatform MacCatalyst='25,10', Default='25, 0'}" />
                                 </AbsoluteLayout>
                             </toolkit:Expander.Header>

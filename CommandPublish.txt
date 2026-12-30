@@ -1,7 +1,12 @@
 dotnet publish -f net8.0-windows10.0.19041.0 -c Release -p:RuntimeIdentifierOverride=win10-x64 --sc true /p:PublishSingleFile=true
 
 Last working command: (Execute in the UI folder)
-dotnet publish -f net8.0-windows10.0.19041.0 -c Release -p:RuntimeIdentifierOverride=win-x64 --sc=true -o ..\Packs
+dotnet publish -f net10.0-windows10.0.26100.0 -c Release -p:RuntimeIdentifierOverride=win-x64 --sc=true -o ..\Packs
+macOS:
+dotnet publish -f net10.0-maccatalyst26.2 -c Release -p:CreatePackage=false -p:RuntimeIdentifier=maccatalyst-x64 --sc=true
+
+Debug Release (with Attach to process):
+dotnet publish -f net10.0-windows10.0.26100.0 -c Release -p:RuntimeIdentifierOverride=win-x64 --sc=true -p:DebugSymbols=true -p:DebugType=portable -o ..\Packs
 
 Sign tag:
 git tag -s 0.0.11
