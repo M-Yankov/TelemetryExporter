@@ -17,7 +17,6 @@ public class RangeSlider : ContentView, INotifyPropertyChanged
 
     private double accumolatedX = 0;
     private double accumolatedXEnd = 0;
-    private double lastUsedWidth = 0;
 
     private double startPercentage = 0;
     private double endPercentage = 1;
@@ -95,6 +94,8 @@ public class RangeSlider : ContentView, INotifyPropertyChanged
 
     public DateTime MaxValue { get; private set; }
 
+    private double EndPointWidth => endPoint.Width > 0 ? endPoint.Width : endPoint.WidthRequest;
+
     public DateTime StartValue
     {
         get => startValue;
@@ -156,12 +157,16 @@ public class RangeSlider : ContentView, INotifyPropertyChanged
         switch (e.StatusType)
         {
             case GestureStatus.Running:
+                if (Content.Width <= EndPointWidth)
+                {
+                    break;
+                }
 
                 double value = Math.Clamp(accumolatedX + e.TotalX, 0, accumolatedXEnd);
                 startPoint.TranslationX = value;
                 // SetLayoutBounds has some strange behavior
                 // AbsoluteLayout.SetLayoutBounds(startPoint, new Rect(value, 0, startPoint.WidthRequest, startPoint.HeightRequest));
-                AbsoluteLayout.SetLayoutBounds(selectedRange, new Rect(value, 0, endPoint.Width + accumolatedXEnd - value, selectedRange.Height));
+                AbsoluteLayout.SetLayoutBounds(selectedRange, new Rect(value, 0, EndPointWidth + accumolatedXEnd - value, selectedRange.Height));
 
                 startPercentage = value / Content.Width;
                 StartValue = new DateTime((long)(MinValue.Ticks + ((MaxValue.Ticks - MinValue.Ticks) * startPercentage)));
@@ -182,14 +187,19 @@ public class RangeSlider : ContentView, INotifyPropertyChanged
         {
             case GestureStatus.Running:
                 double boundsX = Content.Width;
-                double value = Math.Clamp(accumolatedXEnd + e.TotalX, accumolatedX, boundsX - endPoint.Width);
+                if (boundsX <= EndPointWidth)
+                {
+                    break;
+                }
+
+                double value = Math.Clamp(accumolatedXEnd + e.TotalX, accumolatedX, boundsX - EndPointWidth);
                 
                 endPoint.TranslationX = value;
 
-                AbsoluteLayout.SetLayoutBounds(selectedRange, new Rect(accumolatedX, 0, endPoint.Width + value - accumolatedX, selectedRange.Height));
+                AbsoluteLayout.SetLayoutBounds(selectedRange, new Rect(accumolatedX, 0, EndPointWidth + value - accumolatedX, selectedRange.Height));
 
                 // need to add the end slider width because it's pointer is at the right side.
-                endPercentage = (value + endPoint.Width) / Content.Width;
+                endPercentage = (value + EndPointWidth) / boundsX;
                 EndValue = new DateTime((long)(MinValue.Ticks + ((MaxValue.Ticks - MinValue.Ticks) * endPercentage)));
                 break;
 
@@ -219,31 +229,17 @@ public class RangeSlider : ContentView, INotifyPropertyChanged
             return;
         }
 
-        // initialize
-        if (accumolatedXEnd <= 0)
-        {
-            accumolatedXEnd = Content.Width - endPoint.Width;
-        }
+        double width = Content.Width;
+        double endWidth = Math.Min(EndPointWidth, width);
 
-        if (lastUsedWidth != 0)
-        {
-            double percentage = accumolatedX / lastUsedWidth;
+        // The end percentage is measured at the right edge of the handle.
+        // Clamp only the display positions so a narrow window doesn't change the selection.
+        accumolatedXEnd = Math.Clamp(width * endPercentage - endWidth, 0, width - endWidth);
+        accumolatedX = Math.Clamp(width * startPercentage, 0, accumolatedXEnd);
+        startPoint.TranslationX = accumolatedX;
+        endPoint.TranslationX = accumolatedXEnd;
 
-            // set new relative value according to new resized window
-            accumolatedX = Content.Width * percentage;
-
-            double percentageForEnd = accumolatedXEnd / lastUsedWidth;
-            accumolatedXEnd = Content.Width * percentageForEnd;
-        }
-
-        double boundsX = Content.Width;
-        lastUsedWidth = Content.Width;
-        double value = Math.Clamp(accumolatedX, 0, boundsX - startPoint.Width);
-        startPoint.TranslationX = value;
-
-        double valueEnd = Math.Clamp(accumolatedXEnd, 0, boundsX - endPoint.Width);
-        endPoint.TranslationX = valueEnd;
-
-        AbsoluteLayout.SetLayoutBounds(selectedRange, new Rect(value, 0, endPoint.Width + valueEnd - accumolatedX, selectedRange.MinimumHeightRequest));
+        AbsoluteLayout.SetLayoutBounds(selectedRange, new Rect(accumolatedX, 0,
+            accumolatedXEnd + endWidth - accumolatedX, selectedRange.MinimumHeightRequest));
     }
 }
