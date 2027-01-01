@@ -5,13 +5,14 @@
         public static void SubscribeEvents(RangeSlider slider)
         {
             slider.Loaded += slider.OnContentLoaded;
-            slider.SizeChanged += slider.OnContentSizeChanged;
+            // The control can resize before its content has the new width.
+            slider.Content.SizeChanged += slider.OnContentSizeChanged;
         }
 
         public static void UnsubscribeEvents(RangeSlider slider)
         {
             slider.Loaded -= slider.OnContentLoaded;
-            slider.SizeChanged -= slider.OnContentSizeChanged;
+            slider.Content.SizeChanged -= slider.OnContentSizeChanged;
         }
     }
 }
